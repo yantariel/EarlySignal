@@ -1,0 +1,15 @@
+﻿id,variant,strength,episodes,first_alarm,alarm_minutes,first_standard_in_window,first_adaptive_in_window,first_adaptive_exclusive,lead_minutes,reduced_minutes,reduced_joint_scores,reduced_dose_scores
+KS1-1_control,control,0.55,0,,0,,,,,18,16,16
+KS1-1_injected,injected,0.55,1,01.01.2032 09:36:00,271,01.01.2032 09:36:00,01.01.2032 09:36:00,01.01.2032 09:36:00,289.0,18,16,16
+KS1-2_control,control,1.0,0,,0,,,,,18,16,16
+KS1-2_injected,injected,1.0,1,03.01.2032 09:47:00,260,03.01.2032 09:50:00,03.01.2032 09:47:00,03.01.2032 09:47:00,278.0,18,16,16
+KS1-2_broad_only,broad_only,1.0,0,,0,,,,,18,16,16
+KS1-3_control,control,1.4,0,,0,,,,,14,12,12
+KS1-3_injected,injected,1.4,1,06.01.2032 09:15:00,296,06.01.2032 09:15:00,06.01.2032 09:15:00,06.01.2032 09:15:00,310.0,14,12,12
+KS2-1_control,control,0.55,0,,0,,,,,15,13,13
+KS2-1_injected,injected,0.55,0,,0,,,,,15,13,13
+KS2-2_control,control,1.0,0,,0,,,,,14,12,12
+KS2-2_injected,injected,1.0,0,,0,,,,,14,12,12
+KS2-2_harmonic_only,harmonic_only,1.0,0,,0,,,,,14,12,12
+KS2-3_control,control,1.4,8,13.01.2032 15:24:00,16,,,,,17,15,15
+KS2-3_injected,injected,1.4,9,13.01.2032 15:24:00,20,13.01.2032 22:40:00,13.01.2032 22:37:00,13.01.2032 22:37:00,21.0,17,15,15

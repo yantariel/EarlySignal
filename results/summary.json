@@ -1,0 +1,256 @@
+{
+  "parameters": {
+    "warm": 60,
+    "persistence": 5,
+    "alpha": 0.2,
+    "q": 0.995,
+    "regime_tolerance": {
+      "p01": 150.0,
+      "p02": 200.0,
+      "p05": 150.0,
+      "p03": 0.7,
+      "p06": 300.0
+    },
+    "minimum_running": {
+      "p01": 10000,
+      "p02": 7000,
+      "p05": 3500,
+      "p03": 8,
+      "p06": 2000
+    },
+    "scale_floors": {
+      "p07": 0.05,
+      "p08": 0.15,
+      "p15": 0.05,
+      "p10": 0.02,
+      "p25": 0.02,
+      "p28": 0.02,
+      "p35": 0.02
+    },
+    "jump": 2,
+    "jump_mad": 1.5,
+    "spike": 5.7,
+    "spike_run": 2,
+    "extra": [
+      "p14"
+    ]
+  },
+  "calibration": {
+    "rows": 85898,
+    "end": "2024-04-06 08:07:00",
+    "evaluated": 74026
+  },
+  "thresholds": {
+    "broad_score": 17.918017499245902,
+    "fusion_score": 5.532431717343966
+  },
+  "holdout": {
+    "broad_score": {
+      "total": 57266,
+      "evaluated": 49502,
+      "coverage": 0.864422170223169,
+      "alarm_minutes": 113,
+      "episodes": 6,
+      "episodes_per_100h": 0.7272433437032847
+    },
+    "fusion_score": {
+      "total": 57266,
+      "evaluated": 49502,
+      "coverage": 0.864422170223169,
+      "alarm_minutes": 539,
+      "episodes": 182,
+      "episodes_per_100h": 22.059714758999636
+    }
+  },
+  "cases": {
+    "КС-1": {
+      "total": 447,
+      "evaluated": 368,
+      "coverage": 0.8232662192393736,
+      "alarm_minutes": 223,
+      "episodes": 1,
+      "episodes_per_100h": 16.304347826086957,
+      "states": {
+        "evaluated": 368,
+        "baseline": 60,
+        "outside_baseline_regime": 16,
+        "low_load_or_stop": 3
+      },
+      "start": "2021-01-05 07:00:00",
+      "observed_speed_collapse": "2021-01-05 14:24:00",
+      "first_alarm": "2021-01-05 10:25:00",
+      "first_broad_alarm": "2021-01-05 10:43:00",
+      "minutes_before_observed_collapse": 239.0,
+      "episode_details": [
+        {
+          "start": "2021-01-05 10:25:00",
+          "end": "2021-01-05 14:07:00",
+          "minutes": 223,
+          "peak_fusion": 25.00548903573069,
+          "dominant_harmonic": "Fc4"
+        }
+      ]
+    },
+    "КС-2": {
+      "total": 1020,
+      "evaluated": 941,
+      "coverage": 0.9225490196078432,
+      "alarm_minutes": 8,
+      "episodes": 6,
+      "episodes_per_100h": 38.257173219978746,
+      "states": {
+        "evaluated": 941,
+        "baseline": 60,
+        "outside_baseline_regime": 15,
+        "low_load_or_stop": 4
+      },
+      "start": "2022-01-16 06:00:00",
+      "observed_speed_collapse": "2022-01-16 22:56:00",
+      "first_alarm": "2022-01-16 18:40:00",
+      "first_broad_alarm": null,
+      "minutes_before_observed_collapse": 256.0,
+      "episode_details": [
+        {
+          "start": "2022-01-16 18:40:00",
+          "end": "2022-01-16 18:40:00",
+          "minutes": 1,
+          "peak_fusion": -1.082152072841935,
+          "dominant_harmonic": "Fтк4"
+        },
+        {
+          "start": "2022-01-16 20:58:00",
+          "end": "2022-01-16 20:58:00",
+          "minutes": 1,
+          "peak_fusion": 2.4453424638482133,
+          "dominant_harmonic": "Fтк4"
+        },
+        {
+          "start": "2022-01-16 21:16:00",
+          "end": "2022-01-16 21:16:00",
+          "minutes": 1,
+          "peak_fusion": 1.2297173690044925,
+          "dominant_harmonic": "Fтк4"
+        },
+        {
+          "start": "2022-01-16 21:21:00",
+          "end": "2022-01-16 21:21:00",
+          "minutes": 1,
+          "peak_fusion": 0.40861210368195,
+          "dominant_harmonic": "Fтк4"
+        },
+        {
+          "start": "2022-01-16 22:00:00",
+          "end": "2022-01-16 22:02:00",
+          "minutes": 3,
+          "peak_fusion": 2.659841009104589,
+          "dominant_harmonic": "Fc2"
+        },
+        {
+          "start": "2022-01-16 22:39:00",
+          "end": "2022-01-16 22:39:00",
+          "minutes": 1,
+          "peak_fusion": 5.944504685185203,
+          "dominant_harmonic": "Fтк4"
+        }
+      ]
+    }
+  },
+  "injections": [
+    {
+      "scenario": "joint_ramp",
+      "amplitude_MAD_scales": 3,
+      "detector": "broad_score",
+      "eligible_blocks": 80,
+      "alarms": 0,
+      "median_delay_min": null
+    },
+    {
+      "scenario": "joint_ramp",
+      "amplitude_MAD_scales": 3,
+      "detector": "fusion_score",
+      "eligible_blocks": 80,
+      "alarms": 20,
+      "median_delay_min": 24.5
+    },
+    {
+      "scenario": "broad_only",
+      "amplitude_MAD_scales": 3,
+      "detector": "broad_score",
+      "eligible_blocks": 80,
+      "alarms": 0,
+      "median_delay_min": null
+    },
+    {
+      "scenario": "broad_only",
+      "amplitude_MAD_scales": 3,
+      "detector": "fusion_score",
+      "eligible_blocks": 80,
+      "alarms": 18,
+      "median_delay_min": 24.5
+    },
+    {
+      "scenario": "joint_ramp",
+      "amplitude_MAD_scales": 6,
+      "detector": "broad_score",
+      "eligible_blocks": 80,
+      "alarms": 0,
+      "median_delay_min": null
+    },
+    {
+      "scenario": "joint_ramp",
+      "amplitude_MAD_scales": 6,
+      "detector": "fusion_score",
+      "eligible_blocks": 80,
+      "alarms": 70,
+      "median_delay_min": 58.0
+    },
+    {
+      "scenario": "broad_only",
+      "amplitude_MAD_scales": 6,
+      "detector": "broad_score",
+      "eligible_blocks": 80,
+      "alarms": 0,
+      "median_delay_min": null
+    },
+    {
+      "scenario": "broad_only",
+      "amplitude_MAD_scales": 6,
+      "detector": "fusion_score",
+      "eligible_blocks": 80,
+      "alarms": 18,
+      "median_delay_min": 24.5
+    },
+    {
+      "scenario": "joint_ramp",
+      "amplitude_MAD_scales": 10,
+      "detector": "broad_score",
+      "eligible_blocks": 80,
+      "alarms": 0,
+      "median_delay_min": null
+    },
+    {
+      "scenario": "joint_ramp",
+      "amplitude_MAD_scales": 10,
+      "detector": "fusion_score",
+      "eligible_blocks": 80,
+      "alarms": 80,
+      "median_delay_min": 38.5
+    },
+    {
+      "scenario": "broad_only",
+      "amplitude_MAD_scales": 10,
+      "detector": "broad_score",
+      "eligible_blocks": 80,
+      "alarms": 0,
+      "median_delay_min": null
+    },
+    {
+      "scenario": "broad_only",
+      "amplitude_MAD_scales": 10,
+      "detector": "fusion_score",
+      "eligible_blocks": 80,
+      "alarms": 19,
+      "median_delay_min": 25.0
+    }
+  ]
+}

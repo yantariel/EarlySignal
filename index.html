@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#052F5B">
+<title>Ранний сигнал · Диагностика ГПА</title>
+<link rel="stylesheet" href="dashboard.css"><script src="results/dashboard-data.js" defer></script><script src="dashboard.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="#overview" aria-label="Ранний сигнал — к обзору"><i class="brand-mark" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>Ранний сигнал</a>
+<nav aria-label="На странице"><a href="#overview">Обзор</a><a href="#trends">Тренды</a><a href="#validation">Сравнение</a></nav>
+<a id="csv" class="export" download><span aria-hidden="true">↓</span> Скачать CSV</a>
+</div></header>
+<main id="overview" class="wrap">
+<section class="hero"><div class="blueprint" aria-hidden="true"></div>
+<div class="hero-copy"><div class="eyebrow hero-label"><i></i> Архив наблюдений</div>
+<h1>Диагностика ГПА</h1><p>Вибрация и ранние признаки повреждения подшипника</p>
+<div class="source"><div class="switch" role="group" aria-label="Запись агрегата"><button data-case="1" aria-pressed="false">КС-1</button><button data-case="2" aria-pressed="true">КС-2</button></div><span id="subtitle"></span></div></div>
+<img class="project-logo" src="project-logo.png" alt="Газпром и Открытая наука. Зайти в Айти 2026"></section>
+<p id="error" role="alert"></p>
+<div id="report" hidden>
+<section class="stats" aria-label="Сводка записи">
+<div class="primary"><span class="kpi-label">Упреждение</span><strong id="lead"></strong><small>До падения оборотов</small></div>
+<div><span class="kpi-label">Первое предупреждение</span><strong id="combined"></strong><small>Комбинированное правило</small></div>
+<div><span class="kpi-label">Падение оборотов</span><strong id="drop"></strong><small>По записи ротора N2</small></div>
+<div><span class="kpi-label">Правило по общей вибрации</span><strong id="standard"></strong><small id="standard-detail"></small></div>
+</section>
+<div class="workspace" id="trends">
+<section class="panel trends"><div class="panel-head"><h2>Поминутные тренды</h2><select id="range" aria-label="Период графика"><option value="event">Вблизи события</option><option value="10">Окно 10 мин</option><option value="30">Окно 30 мин</option><option value="all">Вся запись</option></select></div>
+<div id="series" class="series" role="group" aria-label="Ряды графика"></div>
+<div class="plot"><canvas id="chart" aria-label="Измеренные вибрация и обороты, общая и совместная оценки на общей оси времени. Значения выбранной минуты приведены в карточке показаний."></canvas><div id="tooltip" class="tooltip" aria-hidden="true" hidden></div></div>
+<div class="legend"><span class="event">Минуты предупреждения</span><span class="drop">Падение оборотов</span><span>Разрыв линии · нет значения</span></div>
+<div id="thresholds" class="thresholds" aria-label="Пороги и минуты подряд"></div>
+<div class="controls"><button id="play">▶ Повторить эпизод</button><input id="minute" type="range" min="0" aria-label="Выбрать минуту"><output id="clock" for="minute"></output></div></section>
+<aside class="panel inspector"><div class="eyebrow">Выбранная минута</div><div class="instrument-time" id="read-time"></div>
+<span id="status" role="status"></span><dl class="meters"><div><dt>Вибрация корпуса ГГ (VoГГ)</dt><dd id="gas-value"></dd></div><div><dt>Вибрация турбины (V2)</dt><dd id="turbine-value"></dd></div><div><dt>Оценка общей вибрации</dt><dd id="broad-value"></dd></div><div><dt>Совместная оценка</dt><dd id="fusion-value"></dd></div><div><dt>Макс. рост за 2 мин</dt><dd id="rise-value"></dd></div><div><dt>Обороты N2</dt><dd id="speed-value"></dd></div></dl>
+<dl class="meters harmonic"><div><dt>Ведущая гармоника</dt><dd id="harmonic"></dd></div></dl>
+<div class="inspector-links"><button id="jump-drop">К падению оборотов</button><a id="raw" target="_blank" rel="noopener">Исходные каналы ↗</a></div></aside>
+</div>
+<section class="lower" id="validation"><article class="panel"><div class="panel-head"><h2>Правило предупреждения</h2></div><p id="explain"></p><p id="conditions"></p><p id="baseline"></p></article>
+<article class="panel"><div class="panel-head"><h2>Проверочная часть архива</h2></div><table><thead><tr><th>Правило</th><th>Эпизоды</th><th>На 100 ч</th></tr></thead><tbody id="comparison"></tbody></table><p id="hours"></p></article></section>
+<section class="panel episodes"><div class="panel-head"><h2>Эпизоды предупреждений</h2><span id="episode-count"></span></div><div class="table-scroll"><table><thead><tr><th>Начало</th><th>Конец</th><th>Минут</th><th>Пик оценки</th><th>Ведущая гармоника</th></tr></thead><tbody id="episodes"></tbody></table></div></section><footer><span id="coverage"></span><a href="#overview">К началу ↑</a></footer>
+</div></main></body></html>
